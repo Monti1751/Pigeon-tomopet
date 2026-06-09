@@ -1,0 +1,21 @@
+rootProject.buildDir = File(rootDir, "build")
+
+plugins {
+    id "com.android.application" version "8.2.0" apply false
+    id "org.jetbrains.kotlin.android" version "1.9.0" apply false
+    id "dev.flutter.flutter-gradle-plugin" version "1.0.0" apply false
+}
+
+android {
+    compileSdk = 34
+    buildToolsVersion = "34.0.0"
+    namespace = "com.example.pigeon_tomopet"
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
+
+subprojects {
+    project.buildDir = File(rootProject.buildDir, project.name)
+}
